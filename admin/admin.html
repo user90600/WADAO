@@ -1,0 +1,352 @@
+<section class="admin-card">
+
+  <div class="order-admin-heading">
+
+    <div>
+
+      <h2>
+        訂單管理
+      </h2>
+
+      <p class="help">
+        最近建立的 WADAO 訂單
+      </p>
+
+    </div>
+
+
+    <button
+      id="refreshOrdersButton"
+      type="button"
+    >
+      重新整理
+    </button>
+
+  </div>
+
+
+  <div
+    id="ordersList"
+    class="orders-list"
+  >
+
+    <p>
+      載入訂單中...
+    </p>
+
+  </div>
+
+</section>
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>WADAO 後台</title>
+
+  <link
+    rel="stylesheet"
+    href="admin.css"
+  >
+</head>
+
+<body>
+
+  <header class="admin-header">
+
+    <div>
+      <h1>WADAO 後台</h1>
+      <p>商品管理</p>
+    </div>
+
+    <button
+      id="logoutButton"
+      type="button"
+    >
+      登出
+    </button>
+
+  </header>
+
+
+  <main class="admin-container">
+
+
+    <!-- 商品基本資料 -->
+    <section class="admin-card">
+
+      <h2>商品基本資料</h2>
+
+      <label>
+        商品分類
+        <input
+          id="category"
+          type="text"
+          placeholder="例如：WADAO SELECT"
+        >
+      </label>
+
+
+      <label>
+        商品名稱
+        <input
+          id="name"
+          type="text"
+          placeholder="例如：冰感掛脖風扇"
+        >
+      </label>
+
+
+      <label>
+        副標題
+        <input
+          id="subtitle"
+          type="text"
+          placeholder="例如：解放雙手，夏天不再黏膩"
+        >
+      </label>
+
+
+      <label>
+        商品短介紹
+
+        <textarea
+          id="shortDescription"
+          rows="4"
+          placeholder="首頁商品簡短介紹"
+        ></textarea>
+      </label>
+
+
+      <label>
+        商品詳細介紹
+
+        <textarea
+          id="longDescription"
+          rows="8"
+          placeholder="完整商品介紹"
+        ></textarea>
+      </label>
+
+    </section>
+
+
+
+    <!-- 價格 -->
+    <section class="admin-card">
+
+      <h2>價格設定</h2>
+
+
+      <div class="form-grid">
+
+        <label>
+          預計市售價
+          <input
+            id="retailPrice"
+            type="number"
+            min="0"
+          >
+        </label>
+
+
+        <label>
+          成團目標
+          <input
+            id="target"
+            type="number"
+            min="1"
+          >
+        </label>
+
+
+        <label>
+          第一鏟價格
+          <input
+            id="tier1Price"
+            type="number"
+            min="0"
+          >
+        </label>
+
+
+        <label>
+          第一鏟數量
+          <input
+            id="tier1Limit"
+            type="number"
+            min="0"
+          >
+        </label>
+
+
+        <label>
+          第二鏟價格
+          <input
+            id="tier2Price"
+            type="number"
+            min="0"
+          >
+        </label>
+
+
+        <label>
+          第二鏟數量
+          <input
+            id="tier2Limit"
+            type="number"
+            min="0"
+          >
+        </label>
+
+
+        <label>
+          一般預購價格
+          <input
+            id="normalPrice"
+            type="number"
+            min="0"
+          >
+        </label>
+
+
+        <label>
+          目前預購數量
+          <input
+            id="preorderCount"
+            type="number"
+            min="0"
+          >
+        </label>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- 商品特色 -->
+    <section class="admin-card">
+
+      <h2>商品特色</h2>
+
+      <p class="help">
+        一行一個特色，格式：
+        標題 | 說明
+      </p>
+
+      <textarea
+        id="featuresText"
+        rows="8"
+        placeholder="10000mAh 大容量 | 長時間外出也能使用&#10;掛脖設計 | 解放雙手更方便&#10;多段風速 | 依照環境自由調整"
+      ></textarea>
+
+    </section>
+
+
+
+    <!-- 商品規格 -->
+    <section class="admin-card">
+
+      <h2>商品規格</h2>
+
+      <p class="help">
+        一行一個規格，格式：
+        名稱 | 內容
+      </p>
+
+      <textarea
+        id="specsText"
+        rows="8"
+        placeholder="電池容量 | 10000mAh&#10;顏色 | 冰川白&#10;充電方式 | USB 充電"
+      ></textarea>
+
+    </section>
+
+
+
+    <!-- FAQ -->
+    <section class="admin-card">
+
+      <h2>常見問題 FAQ</h2>
+
+      <p class="help">
+        一行一個問題，格式：
+        問題 | 答案
+      </p>
+
+      <textarea
+        id="faqText"
+        rows="8"
+        placeholder="什麼時候出貨？ | 成團並完成到貨檢查後依序出貨。&#10;可以超商取貨嗎？ | 正式開放預購後會公布配送方式。"
+      ></textarea>
+
+    </section>
+
+
+
+    <!-- 圖片提示 -->
+    <section class="admin-card">
+
+      <h2>商品圖片</h2>
+
+      <p>
+        目前商品圖片直接放在：
+      </p>
+
+      <code>
+        assets/images/
+      </code>
+
+      <p class="help">
+        主圖：hero-product.jpg<br>
+        其他圖片：product-01.jpg ～ product-04.jpg
+      </p>
+
+    </section>
+
+
+
+    <section class="save-area">
+
+      <button
+        id="saveButton"
+        class="save-button"
+        type="button"
+      >
+        儲存商品
+      </button>
+
+      <p id="saveStatus"></p>
+
+    </section>
+
+
+ 
+      <button
+        id="saveButton"
+        class="save-button"
+        type="button"
+      >
+        儲存商品
+      </button>
+
+      <p id="saveStatus"></p>
+
+    </section>
+
+  </main>
+
+
+  <script
+    type="module"
+    src="./admin.js"
+  ></script>
+
+</body>
+</html>

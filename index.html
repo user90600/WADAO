@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0"
+  >
+
+  <meta
+    name="theme-color"
+    content="#f3ead8"
+  >
+
+  <title>WADAO｜今天挖到什麼？</title>
+
+  <link
+    rel="stylesheet"
+    href="style.css"
+  >
+
+</head>
+
+
+<body>
+
+
+  <!-- =========================
+       頂部導覽
+  ========================== -->
+
+  <header class="site-header">
+
+    <a
+      href="index.html"
+      class="brand"
+    >
+
+      <strong>
+        WADAO.
+      </strong>
+
+      <small>
+        今天挖到什麼？
+      </small>
+
+    </a>
+
+
+    <div class="treasure-number">
+      TREASURE 001
+    </div>
+
+  </header>
+
+
+
+  <main>
+
+
+    <!-- =========================
+         HERO
+    ========================== -->
+
+    <section class="hero-section">
+
+      <div class="hero-top">
+
+        <span>
+          22°N · WADAO SELECT
+        </span>
+
+        <span class="found-stamp">
+          寶物已定位
+        </span>
+
+      </div>
+
+
+      <h1>
+        這次挖到的
+        <span>寶物</span>
+      </h1>
+
+
+      <p>
+        世界那麼大，
+        總有些好東西還沒被挖到。
+      </p>
+
+
+      <div class="treasure-route">
+
+        <span class="route-start"></span>
+
+        <span class="route-line"></span>
+
+        <span class="route-end">
+          ✕
+        </span>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         蝦皮式商品圖片
+    ========================== -->
+
+    <section class="gallery-section">
+
+
+      <div class="gallery-heading">
+
+        <div>
+
+          <span>
+            WADAO 發現
+          </span>
+
+          <strong>
+            第 001 次挖寶
+          </strong>
+
+        </div>
+
+
+        <div
+          class="image-counter"
+          id="imageCounter"
+        >
+          1 / 1
+        </div>
+
+      </div>
+
+
+
+      <div
+        class="main-image-box"
+        id="mainImageBox"
+      >
+
+        <img
+          id="mainProductImage"
+          src=""
+          alt="WADAO 商品圖片"
+        >
+
+
+        <button
+          id="previousImage"
+          class="gallery-arrow left"
+          type="button"
+          aria-label="上一張圖片"
+        >
+          ‹
+        </button>
+
+
+        <button
+          id="nextImage"
+          class="gallery-arrow right"
+          type="button"
+          aria-label="下一張圖片"
+        >
+          ›
+        </button>
+
+      </div>
+
+
+
+      <div
+        class="gallery-dots"
+        id="galleryDots"
+      ></div>
+
+
+
+      <div
+        class="thumbnail-row"
+        id="thumbnailRow"
+      ></div>
+
+
+    </section>
+
+
+
+    <!-- =========================
+         商品資訊
+    ========================== -->
+
+    <section class="product-section">
+
+
+      <div class="product-label-row">
+
+        <span
+          id="category"
+          class="product-category"
+        >
+          WADAO SELECT
+        </span>
+
+
+        <span class="found-small">
+          已挖到
+        </span>
+
+      </div>
+
+
+
+      <h2
+        id="productName"
+        class="product-name"
+      >
+        商品載入中...
+      </h2>
+
+
+
+      <p
+        id="subtitle"
+        class="product-subtitle"
+      ></p>
+
+
+
+      <p
+        id="shortDescription"
+        class="product-description"
+      ></p>
+
+
+
+      <!-- 價格卡 -->
+
+      <div class="price-card">
+
+
+        <div class="price-top">
+
+          <span>
+            目前開挖價
+          </span>
+
+          <span
+            id="savingText"
+            class="save-badge"
+          ></span>
+
+        </div>
+
+
+
+        <div class="price-main">
+
+          <strong
+            id="currentPrice"
+          >
+            NT$---
+          </strong>
+
+
+          <del
+            id="retailPrice"
+          >
+            NT$---
+          </del>
+
+        </div>
+
+
+
+        <p>
+          越早加入這次挖寶，
+          越早解鎖優惠價格。
+        </p>
+
+
+      </div>
+
+
+
+      <!-- 立即開挖 -->
+
+      <button
+        id="mainBuyButton"
+        class="main-buy-button"
+        type="button"
+      >
+
+        <span class="pickaxe">
+          ⚒
+        </span>
+
+
+        <span>
+
+          <small
+            id="mainBuyText"
+          >
+            第一鏟
+          </small>
+
+          <strong>
+            立即開挖 ·
+            <span
+              id="mainBuyPrice"
+            >
+              NT$---
+            </span>
+          </strong>
+
+        </span>
+
+      </button>
+
+
+    </section>
+
+
+
+    <!-- =========================
+         挖寶進度
+    ========================== -->
+
+    <section class="content-card">
+
+
+      <div class="section-title-row">
+
+        <div>
+
+          <span class="map-number">
+            MAP 01
+          </span>
+
+          <h2>
+            挖寶進度
+          </h2>
+
+        </div>
+
+
+        <strong
+          id="progressNumber"
+          class="progress-number"
+        >
+          0 / 20
+        </strong>
+
+      </div>
+
+
+
+      <p
+        id="progressTitle"
+        class="progress-title"
+      >
+        一起挖到 20 件就成團
+      </p>
+
+
+
+      <div class="map-progress">
+
+        <div class="progress-track">
+
+          <div
+            id="progressBar"
+            class="progress-bar"
+          ></div>
+
+
+          <div
+            id="progressMarker"
+            class="progress-marker"
+          >
+            ⚒
+          </div>
+
+        </div>
+
+
+        <div class="progress-label">
+
+          <span>
+            起點
+          </span>
+
+          <span>
+            寶藏 ✕
+          </span>
+
+        </div>
+
+      </div>
+
+
+
+      <div class="map-note">
+
+        <span>
+          🧭
+        </span>
+
+        <p>
+          達到目標後 WADAO 才統一採購，
+          再依訂單安排後續配送。
+        </p>
+
+      </div>
+
+
+    </section>
+
+
+
+    <!-- =========================
+         第一鏟 / 第二鏟
+    ========================== -->
+
+    <section class="content-card">
+
+
+      <div class="section-title-row">
+
+        <div>
+
+          <span class="map-number">
+            MAP 02
+          </span>
+
+          <h2>
+            開挖路線
+          </h2>
+
+        </div>
+
+      </div>
+
+
+
+      <div class="tier-route">
+
+
+        <!-- 第一鏟 -->
+
+        <article
+          class="tier"
+          id="tier1"
+        >
+
+          <div class="tier-number">
+            01
+          </div>
+
+
+          <div class="tier-content">
+
+
+            <div class="tier-heading">
+
+              <div>
+
+                <small>
+                  最先找到寶藏的人
+                </small>
+
+                <h3>
+                  第一鏟
+                </h3>
+
+              </div>
+
+
+              <span
+                id="tier1Remain"
+                class="tier-remaining"
+              >
+                剩 5 件
+              </span>
+
+            </div>
+
+
+
+            <div class="tier-price">
+
+              <strong
+                id="tier1Price"
+              >
+                NT$499
+              </strong>
+
+              <span
+                id="tier1Limit"
+              >
+                限量 5 件
+              </span>
+
+            </div>
+
+
+          </div>
+
+        </article>
+
+
+
+        <div class="tier-line"></div>
+
+
+
+        <!-- 第二鏟 -->
+
+        <article
+          class="tier"
+          id="tier2"
+        >
+
+          <div class="tier-number">
+            02
+          </div>
+
+
+          <div class="tier-content">
+
+
+            <div class="tier-heading">
+
+              <div>
+
+                <small>
+                  跟上尋寶隊伍
+                </small>
+
+                <h3>
+                  第二鏟
+                </h3>
+
+              </div>
+
+
+              <span
+                id="tier2Remain"
+                class="tier-remaining"
+              >
+                剩 15 件
+              </span>
+
+            </div>
+
+
+
+            <div class="tier-price">
+
+              <strong
+                id="tier2Price"
+              >
+                NT$549
+              </strong>
+
+              <span
+                id="tier2Limit"
+              >
+                限量 15 件
+              </span>
+
+            </div>
+
+
+          </div>
+
+        </article>
+
+
+
+        <div class="tier-line"></div>
+
+
+
+        <!-- 一般 -->
+
+        <article
+          class="tier"
+          id="tier3"
+        >
+
+          <div class="tier-number">
+            ✕
+          </div>
+
+
+          <div class="tier-content">
+
+
+            <div class="tier-heading">
+
+              <div>
+
+                <small>
+                  寶物持續開放
+                </small>
+
+                <h3>
+                  一起挖
+                </h3>
+
+              </div>
+
+
+              <span class="tier-remaining">
+                一般預購
+              </span>
+
+            </div>
+
+
+
+            <div class="tier-price">
+
+              <strong
+                id="normalPrice"
+              >
+                NT$599
+              </strong>
+
+              <span>
+                一般預購價
+              </span>
+
+            </div>
+
+
+          </div>
+
+        </article>
+
+
+      </div>
+
+
+    </section>
+
+
+
+    <!-- =========================
+         商品特色
+    ========================== -->
+
+    <section class="content-card">
+
+
+      <div class="section-title-row">
+
+        <div>
+
+          <span class="map-number">
+            MAP 03
+          </span>
+
+          <h2>
+            為什麼挖它？
+          </h2>
+
+        </div>
+
+      </div>
+
+
+
+      <div
+        id="features"
+        class="features"
+      ></div>
+
+
+    </section>
+
+
+
+    <!-- =========================
+         商品情報
+    ========================== -->
+
+    <section class="content-card">
+
+
+      <div class="section-title-row">
+
+        <div>
+
+          <span class="map-number">
+            MAP 04
+          </span>
+
+          <h2>
+            寶物情報
+          </h2>
+
+        </div>
+
+      </div>
+
+
+
+      <div
+        id="longDescription"
+        class="long-description"
+      ></div>
+
+
+    </section>
+
+
+
+    <!-- =========================
+         規格
+    ========================== -->
+
+    <section class="content-card">
+
+
+      <div class="section-title-row">
+
+        <div>
+
+          <span class="map-number">
+            MAP 05
+          </span>
+
+          <h2>
+            寶物資料
+          </h2>
+
+        </div>
+
+      </div>
+
+
+
+      <div
+        id="specGrid"
+        class="spec-grid"
+      ></div>
+
+
+    </section>
+
+
+
+    <!-- =========================
+         WADAO 世界觀
+    ========================== -->
+
+    <section class="wadao-story">
+
+
+      <span class="story-label">
+        WADAO · TREASURE HUNT
+      </span>
+
+
+      <h2>
+        我們不是把商品
+        <br>
+        丟到你面前。
+      </h2>
+
+
+      <p>
+        我們先去找、去比較，
+        再把值得注意的東西挖出來。
+      </p>
+
+
+
+      <div class="story-steps">
+
+
+        <div class="story-item">
+
+          <span>
+            01
+          </span>
+
+          <strong>
+            發現
+          </strong>
+
+          <small>
+            找到商品
+          </small>
+
+        </div>
+
+
+        <div class="story-dash"></div>
+
+
+        <div class="story-item">
+
+          <span>
+            02
+          </span>
+
+          <strong>
+            開挖
+          </strong>
+
+          <small>
+            一起預購
+          </small>
+
+        </div>
+
+
+        <div class="story-dash"></div>
+
+
+        <div class="story-item">
+
+          <span>
+            03
+          </span>
+
+          <strong>
+            挖到
+          </strong>
+
+          <small>
+            成團採購
+          </small>
+
+        </div>
+
+
+      </div>
+
+
+    </section>
+
+
+
+    <!-- =========================
+         FAQ
+    ========================== -->
+
+    <section class="content-card">
+
+
+      <div class="section-title-row">
+
+        <div>
+
+          <span class="map-number">
+            MAP 06
+          </span>
+
+          <h2>
+            挖寶須知
+          </h2>
+
+        </div>
+
+      </div>
+
+
+      <div
+        id="faq"
+        class="faq"
+      ></div>
+
+
+    </section>
+
+
+
+    <!-- =========================
+         最後 CTA
+    ========================== -->
+
+    <section class="final-section">
+
+
+      <small>
+        TREASURE FOUND
+      </small>
+
+
+      <h2
+        id="buyProductName"
+      >
+        WADAO 精選商品
+      </h2>
+
+
+      <p>
+        寶物已經找到，
+        接下來就差你一起開挖。
+      </p>
+
+
+      <button
+        id="bottomBuyButton"
+        type="button"
+      >
+
+        加入這次挖寶
+
+        <strong
+          id="bottomPrice"
+        >
+          NT$---
+        </strong>
+
+      </button>
+
+
+    </section>
+
+
+  </main>
+
+
+
+  <!-- =========================
+       手機固定購買欄
+  ========================== -->
+
+  <div class="sticky-buy">
+
+
+    <div>
+
+      <small
+        id="stickyTier"
+      >
+        第一鏟
+      </small>
+
+      <strong
+        id="stickyPrice"
+      >
+        NT$---
+      </strong>
+
+    </div>
+
+
+    <button
+      id="stickyBuyButton"
+      type="button"
+    >
+      立即開挖
+    </button>
+
+
+  </div>
+
+
+
+  <script
+    type="module"
+    src="script.js"
+  ></script>
+
+
+</body>
+
+</html>

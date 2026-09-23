@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>WADAO 管理員登入</title>
+
+  <link
+    rel="stylesheet"
+    href="admin.css"
+  >
+
+  <style>
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      box-sizing: border-box;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      background: #ffffff;
+      padding: 28px;
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+    }
+
+    .login-logo {
+      margin-bottom: 28px;
+      text-align: center;
+    }
+
+    .login-logo h1 {
+      margin: 0;
+      font-size: 32px;
+    }
+
+    .login-logo p {
+      margin-top: 8px;
+      color: #777;
+    }
+
+    .login-card label {
+      display: block;
+      margin-bottom: 18px;
+      font-weight: 600;
+    }
+
+    .login-card input {
+      width: 100%;
+      box-sizing: border-box;
+      margin-top: 8px;
+      padding: 14px;
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      font-size: 16px;
+    }
+
+    .login-button {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 15px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      background: #111;
+      color: white;
+    }
+
+    .login-button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    #loginStatus {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 14px;
+      min-height: 20px;
+    }
+  </style>
+</head>
+
+
+<body>
+
+  <main class="login-card">
+
+    <div class="login-logo">
+      <h1>WADAO</h1>
+      <p>管理員後台登入</p>
+    </div>
+
+
+    <form id="loginForm">
+
+      <label>
+        Email
+
+        <input
+          id="email"
+          type="email"
+          autocomplete="email"
+          required
+        >
+      </label>
+
+
+      <label>
+        密碼
+
+        <input
+          id="password"
+          type="password"
+          autocomplete="current-password"
+          required
+        >
+      </label>
+
+
+      <button
+        id="loginButton"
+        class="login-button"
+        type="submit"
+      >
+        登入後台
+      </button>
+
+
+      <p id="loginStatus"></p>
+
+    </form>
+
+  </main>
+
+
+  <script type="module">
+
+    import {
+      signInWithEmailAndPassword,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+
+
+    import {
+      auth,
+      ADMIN_UID
+    } from "../firebase.js";
+
+
+    const loginForm =
+      document.getElementById("loginForm");
+
+    const loginButton =
+      document.getElementById("loginButton");
+
+    const loginStatus =
+      document.getElementById("loginStatus");
+
+
+    loginForm.addEventListener(
+      "submit",
+
+      async (event) => {
+
+        event.preventDefault();
+
+        const email =
+          document
+            .getElementById("email")
+            .value
+            .trim();
+
+        const password =
+          document
+            .getElementById("password")
+            .value;
+
+
+        loginButton.disabled = true;
+
+        loginButton.textContent =
+          "登入中...";
+
+        loginStatus.textContent =
+          "";
+
+
+        try {
+
+          const result =
+            await signInWithEmailAndPassword(
+              auth,
+              email,
+              password
+            );
+
+
+          const user =
+            result.user;
+
+
+          if (user.uid !== ADMIN_UID) {
+
+            await signOut(auth);
+
+            loginStatus.textContent =
+              "❌ 此帳號沒有管理員權限";
+
+            return;
+          }
+
+
+          loginStatus.textContent =
+            "✅ 登入成功";
+
+
+          window.location.href =
+            "admin.html";
+
+        }
+
+        catch (error) {
+
+          console.error(
+            "登入失敗：",
+            error
+          );
+
+
+          if (
+            error.code === "auth/invalid-credential" ||
+            error.code === "auth/wrong-password" ||
+            error.code === "auth/user-not-found"
+          ) {
+
+            loginStatus.textContent =
+              "❌ Email 或密碼錯誤";
+
+          }
+
+          else if (
+            error.code === "auth/too-many-requests"
+          ) {
+
+            loginStatus.textContent =
+              "❌ 嘗試次數太多，請稍後再試";
+
+          }
+
+          else {
+
+            loginStatus.textContent =
+              `❌ 登入失敗：${error.message}`;
+
+          }
+
+        }
+
+        finally {
+
+          loginButton.disabled = false;
+
+          loginButton.textContent =
+            "登入後台";
+
+        }
+
+      }
+    );
+
+  </script>
+
+</body>
+</html>

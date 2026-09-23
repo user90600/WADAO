@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <meta
+    name="theme-color"
+    content="#f3ead8"
+  >
+
+  <title>WADAO｜確認挖寶</title>
+
+  <link
+    rel="stylesheet"
+    href="checkout.css"
+  >
+
+</head>
+
+
+<body>
+
+
+  <!-- =========================
+       HEADER
+  ========================== -->
+
+  <header class="checkout-header">
+
+
+    <button
+      id="backButton"
+      class="back-button"
+      type="button"
+      aria-label="返回"
+    >
+      ‹
+    </button>
+
+
+    <div class="header-brand">
+
+      <strong>
+        WADAO.
+      </strong>
+
+      <small>
+        確認這次挖寶
+      </small>
+
+    </div>
+
+
+    <span class="checkout-label">
+      CHECKOUT
+    </span>
+
+
+  </header>
+
+
+
+  <main class="checkout-page">
+
+
+    <!-- 測試提示 -->
+
+    <div class="test-banner">
+
+      🧪 目前為測試模式，不會真的扣款
+
+    </div>
+
+
+
+    <!-- =========================
+         商品
+    ========================== -->
+
+    <section class="checkout-card">
+
+
+      <div class="card-title">
+
+        <span>
+          TREASURE 001
+        </span>
+
+        <h1>
+          你的寶物
+        </h1>
+
+      </div>
+
+
+
+      <div class="product-row">
+
+
+        <img
+          id="checkoutImage"
+          src="assets/images/hero-product.jpg"
+          alt="商品圖片"
+        >
+
+
+        <div class="product-copy">
+
+
+          <h2
+            id="checkoutProductName"
+          >
+            商品載入中...
+          </h2>
+
+
+          <p
+            id="checkoutTier"
+          >
+            第一鏟
+          </p>
+
+
+          <strong
+            id="checkoutUnitPrice"
+          >
+            NT$---
+          </strong>
+
+
+        </div>
+
+
+      </div>
+
+
+
+      <!-- 數量 -->
+
+      <div class="quantity-row">
+
+
+        <span>
+          購買數量
+        </span>
+
+
+        <div class="quantity-control">
+
+
+          <button
+            id="qtyMinus"
+            type="button"
+          >
+            −
+          </button>
+
+
+          <strong
+            id="quantityValue"
+          >
+            1
+          </strong>
+
+
+          <button
+            id="qtyPlus"
+            type="button"
+          >
+            +
+          </button>
+
+
+        </div>
+
+
+      </div>
+
+
+
+      <p
+        id="pricingBreakdown"
+        class="pricing-breakdown"
+      ></p>
+
+
+    </section>
+
+
+
+    <!-- =========================
+         付款方式
+    ========================== -->
+
+    <section class="checkout-card">
+
+
+      <div class="card-title">
+
+        <span>
+          MAP 01
+        </span>
+
+        <h2>
+          付款方式
+        </h2>
+
+      </div>
+
+
+
+      <div class="payment-options">
+
+
+        <!-- 銀行轉帳 -->
+
+        <label class="payment-card">
+
+
+          <input
+            type="radio"
+            name="paymentMethod"
+            value="bank_transfer"
+            checked
+          >
+
+
+          <span>
+
+            <strong>
+              銀行轉帳
+            </strong>
+
+            <small>
+              匯款完成後上傳付款證明
+            </small>
+
+          </span>
+
+
+        </label>
+
+
+
+        <!-- 取貨付款 -->
+
+        <label class="payment-card">
+
+
+          <input
+            type="radio"
+            name="paymentMethod"
+            value="store_cod"
+          >
+
+
+          <span>
+
+            <strong>
+              店到店取貨付款
+            </strong>
+
+            <small>
+              商品到門市後再付款
+            </small>
+
+          </span>
+
+
+        </label>
+
+
+      </div>
+
+
+
+      <!-- =========================
+           銀行轉帳區
+      ========================== -->
+
+      <div
+        id="bankTransferSection"
+        class="payment-detail-box"
+      >
+
+
+        <div class="payment-detail-title">
+
+          <span>
+            🏦
+          </span>
+
+
+          <div>
+
+            <strong>
+              銀行轉帳資訊
+            </strong>
+
+            <small>
+              請依照以下資料完成轉帳
+            </small>
+
+          </div>
+
+        </div>
+
+
+
+        <div class="bank-row">
+
+          <span>
+            銀行代碼
+          </span>
+
+          <strong
+            id="bankCode"
+          >
+            ---
+          </strong>
+
+        </div>
+
+
+
+        <div class="bank-row">
+
+          <span>
+            銀行帳號
+          </span>
+
+          <strong
+            id="bankAccount"
+          >
+            ---
+          </strong>
+
+        </div>
+
+
+
+        <div class="bank-row">
+
+          <span>
+            應付金額
+          </span>
+
+          <strong
+            id="bankTransferAmount"
+            class="bank-amount"
+          >
+            NT$---
+          </strong>
+
+        </div>
+
+
+
+        <p class="bank-warning">
+
+          請確認銀行帳號與金額無誤後再進行轉帳。
+
+        </p>
+
+
+
+        <!-- =========================
+             上傳轉帳證明
+        ========================== -->
+
+        <div class="proof-upload">
+
+
+          <label
+            for="transferProof"
+            class="proof-upload-button"
+          >
+
+
+            <span class="proof-icon">
+              ＋
+            </span>
+
+
+            <strong>
+              上傳轉帳完成截圖
+            </strong>
+
+
+            <small>
+              支援 JPG、PNG、WEBP
+            </small>
+
+
+          </label>
+
+
+
+          <input
+            id="transferProof"
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+          >
+
+
+
+          <!-- 預覽 -->
+
+          <div
+            id="proofPreviewBox"
+            class="proof-preview hidden"
+          >
+
+
+            <img
+              id="proofPreview"
+              alt="轉帳證明預覽"
+            >
+
+
+            <div class="proof-preview-footer">
+
+
+              <strong
+                id="proofFileName"
+              ></strong>
+
+
+              <button
+                id="removeProofButton"
+                type="button"
+              >
+                移除
+              </button>
+
+
+            </div>
+
+
+          </div>
+
+
+        </div>
+
+
+      </div>
+
+
+
+      <!-- =========================
+           貨到付款說明
+      ========================== -->
+
+      <div
+        id="codSection"
+        class="payment-detail-box hidden"
+      >
+
+
+        <div class="payment-detail-title">
+
+          <span>
+            📦
+          </span>
+
+
+          <div>
+
+            <strong>
+              店到店取貨付款
+            </strong>
+
+            <small>
+              商品抵達門市後付款取貨
+            </small>
+
+          </div>
+
+        </div>
+
+
+        <p class="cod-description">
+
+          選擇取貨付款後，
+          請在下方填寫要取貨的超商門市資料。
+
+        </p>
+
+
+      </div>
+
+
+    </section>
+
+
+
+    <!-- =========================
+         取貨門市
+         只有 COD 顯示
+    ========================== -->
+
+    <section
+      id="storeSection"
+      class="checkout-card hidden"
+    >
+
+
+      <div class="card-title">
+
+        <span>
+          MAP 02
+        </span>
+
+        <h2>
+          取貨門市
+        </h2>
+
+      </div>
+
+
+      <p class="section-note">
+
+        測試版先手動填寫門市。
+        之後正式串接超商選店地圖。
+
+      </p>
+
+
+
+      <div class="option-grid">
+
+
+        <!-- 7-11 -->
+
+        <label class="option-card">
+
+
+          <input
+            type="radio"
+            name="storeType"
+            value="7-ELEVEN"
+            checked
+          >
+
+
+          <span class="option-content">
+
+            <strong>
+              7-ELEVEN
+            </strong>
+
+            <small>
+              超商取貨
+            </small>
+
+          </span>
+
+
+        </label>
+
+
+
+        <!-- 全家 -->
+
+        <label class="option-card">
+
+
+          <input
+            type="radio"
+            name="storeType"
+            value="全家"
+          >
+
+
+          <span class="option-content">
+
+            <strong>
+              全家
+            </strong>
+
+            <small>
+              超商取貨
+            </small>
+
+          </span>
+
+
+        </label>
+
+
+      </div>
+
+
+
+      <label class="field">
+
+        <span>
+          門市名稱 *
+        </span>
+
+        <input
+          id="storeName"
+          type="text"
+          maxlength="80"
+          placeholder="例如：中華門市"
+        >
+
+      </label>
+
+
+
+      <label class="field">
+
+        <span>
+          門市店號
+        </span>
+
+        <input
+          id="storeCode"
+          type="text"
+          maxlength="30"
+          placeholder="例如：123456"
+        >
+
+      </label>
+
+
+
+      <label class="field">
+
+        <span>
+          門市地址
+        </span>
+
+        <input
+          id="storeAddress"
+          type="text"
+          maxlength="150"
+          placeholder="請輸入門市地址"
+        >
+
+      </label>
+
+
+    </section>
+
+
+
+    <!-- =========================
+         收件人資料
+    ========================== -->
+
+    <section class="checkout-card">
+
+
+      <div class="card-title">
+
+        <span>
+          MAP 03
+        </span>
+
+        <h2>
+          聯絡資料
+        </h2>
+
+      </div>
+
+
+
+      <form
+        id="checkoutForm"
+      >
+
+
+        <label class="field">
+
+          <span>
+            姓名 *
+          </span>
+
+          <input
+            id="recipientName"
+            type="text"
+            maxlength="50"
+            autocomplete="name"
+            placeholder="請輸入姓名"
+            required
+          >
+
+        </label>
+
+
+
+        <label class="field">
+
+          <span>
+            手機號碼 *
+          </span>
+
+          <input
+            id="recipientPhone"
+            type="tel"
+            maxlength="20"
+            autocomplete="tel"
+            placeholder="09xxxxxxxx"
+            required
+          >
+
+        </label>
+
+
+
+        <label class="field">
+
+          <span>
+            備註
+          </span>
+
+          <textarea
+            id="orderNote"
+            maxlength="300"
+            placeholder="有其他需要可以寫在這裡"
+          ></textarea>
+
+        </label>
+
+
+      </form>
+
+
+    </section>
+
+
+
+    <!-- =========================
+         訂單金額
+    ========================== -->
+
+    <section class="checkout-card">
+
+
+      <div class="card-title">
+
+        <span>
+          MAP 04
+        </span>
+
+        <h2>
+          訂單確認
+        </h2>
+
+      </div>
+
+
+
+      <div class="summary-row">
+
+        <span>
+          商品金額
+        </span>
+
+        <strong
+          id="subtotal"
+        >
+          NT$---
+        </strong>
+
+      </div>
+
+
+
+      <div class="summary-row">
+
+        <span>
+          運費
+        </span>
+
+        <strong
+          id="shippingFeeText"
+        >
+          NT$0
+        </strong>
+
+      </div>
+
+
+
+      <div class="summary-divider"></div>
+
+
+
+      <div class="summary-row total">
+
+        <span>
+          合計
+        </span>
+
+        <strong
+          id="totalAmount"
+        >
+          NT$---
+        </strong>
+
+      </div>
+
+
+    </section>
+
+
+
+    <!-- =========================
+         建立訂單
+    ========================== -->
+
+    <button
+      id="createOrderButton"
+      class="place-order-button"
+      type="submit"
+      form="checkoutForm"
+    >
+
+
+      <small>
+        確認以上資料
+      </small>
+
+
+      <strong>
+        建立 WADAO 訂單
+      </strong>
+
+
+    </button>
+
+
+
+    <p class="bottom-note">
+
+      ※ 目前為測試版。
+      正式上線前會再接上正式金流、圖片儲存與超商物流。
+
+    </p>
+
+
+  </main>
+
+
+
+  <!-- =========================
+       成功視窗
+  ========================== -->
+
+  <div
+    id="successOverlay"
+    class="success-overlay hidden"
+  >
+
+
+    <div class="success-card">
+
+
+      <div class="success-icon">
+        ✕
+      </div>
+
+
+      <span>
+        TREASURE RESERVED
+      </span>
+
+
+      <h2>
+        寶物先幫你標記好了
+      </h2>
+
+
+      <p>
+        訂單編號
+      </p>
+
+
+      <strong
+        id="successOrderNumber"
+        class="order-number"
+      >
+        WADAO-XXXX
+      </strong>
+
+
+      <p
+        id="successMessage"
+        class="success-message"
+      ></p>
+
+
+      <button
+        id="successButton"
+        type="button"
+      >
+        回到商品頁
+      </button>
+
+
+    </div>
+
+
+  </div>
+
+
+
+  <script
+    type="module"
+    src="checkout.js"
+  ></script>
+
+
+</body>
+
+</html>
